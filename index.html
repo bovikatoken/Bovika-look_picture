@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cari Perbedaan Bovika</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(#5B8DB8,#7FB069 70%,#386641);color:#fff;text-align:center;min-height:100vh;padding:15px;box-sizing:border-box}
+h1{margin:10px 0 5px;text-shadow:2px 2px 4px #000}
+#info{font-weight:bold;color:#FFE9A8}
+.kotak{background:rgba(255,255,255,.85);border-radius:16px;padding:12px;margin:14px auto;max-width:420px}
+.kotak h2{color:#386641;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sel{font-size:42px;background:#dcefe2;border-radius:12px;padding:10px 0;border:3px solid transparent}
+button.sel{cursor:pointer}
+.benar{border-color:#E6C25A!important;background:#fff3c4!important}
+#mulai{border:0;border-radius:14px;padding:15px 30px;font-size:19px;font-weight:bold;background:#fff;color:#386641;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>👀 CARI PERBEDAAN</h1>
+<p>Temukan 4 yang beda, tap di Gambar 2 ya!</p>
+<p id="info">Ketemu: 0/4 | Waktu: 60</p>
+<div class="kotak"><h2>GAMBAR 1</h2><div class="grid" id="g1"></div></div>
+<div class="kotak"><h2>GAMBAR 2</h2><div class="grid" id="g2"></div></div>
+<button id="mulai" onclick="mulai()">▶ MULAI</button>
+<script>
+const gambar1=["🌳","☀️","🐦","🌸","🏠","🚪","🐶","🌻","☁️","🍎","🚗","⭐"];
+const gambar2=["🌳","🌙","🐦","🌸","🏠","🚪","🐱","🌻","☁️","🍐","🚗","❤️"];
+const beda=[1,6,9,11];
+let ketemu=0,waktu=60,timer,main=false,sudah=[];
+function tampil(){
+document.getElementById("g1").innerHTML=gambar1.map(e=>`<div class="sel">${e}</div>`).join("");
+document.getElementById("g2").innerHTML=gambar2.map((e,i)=>`<button class="sel" onclick="tap(${i},this)">${e}</button>`).join("");
+}
+function info(){document.getElementById("info").textContent="Ketemu: "+ketemu+"/4 | Waktu: "+waktu;}
+function tap(i,el){
+if(!main||sudah.includes(i))return;
+if(beda.includes(i)){sudah.push(i);ketemu++;el.classList.add("benar");if(ketemu===4)selesai("🎉 HEBAT! Semua ketemu!");}
+else{waktu=Math.max(0,waktu-5);el.textContent="❌";setTimeout(()=>el.textContent=gambar2[i],600);}
+info();
+}
+function selesai(pesan){
+main=false;clearInterval(timer);
+document.getElementById("info").textContent=pesan+" Sisa waktu: "+waktu;
+const m=document.getElementById("mulai");m.textContent="▶ MAIN LAGI";m.style.display="inline-block";
+}
+function mulai(){
+ketemu=0;waktu=60;sudah=[];main=true;
+document.getElementById("mulai").style.display="none";
+tampil();info();clearInterval(timer);
+timer=setInterval(()=>{waktu--;info();if(waktu<=0)selesai("⏰ Waktu habis!");},1000);
+}
+tampil();
+</script>
+</body>
+</html>
