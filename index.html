@@ -4,8 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cari Perbedaan Bovika</title>
+<link rel="icon" type="image/webp" href="IMG-20261224-WA0143.webp">
 <style>
 body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(#5B8DB8,#7FB069 70%,#386641);color:#fff;text-align:center;min-height:100vh;padding:15px;box-sizing:border-box}
+.logo{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.logo img{width:72px;height:72px;border-radius:50%;object-fit:cover}
+.logo .nama{font-size:34px;font-weight:bold;letter-spacing:3px;color:#FFE9A8;text-shadow:2px 2px 4px #000}
 h1{margin:10px 0 5px;text-shadow:2px 2px 4px #000}
 #info{font-weight:bold;color:#FFE9A8}
 .kotak{background:rgba(255,255,255,.85);border-radius:16px;padding:12px;margin:14px auto;max-width:420px}
@@ -14,44 +18,65 @@ h1{margin:10px 0 5px;text-shadow:2px 2px 4px #000}
 .sel{font-size:42px;background:#dcefe2;border-radius:12px;padding:10px 0;border:3px solid transparent}
 button.sel{cursor:pointer}
 .benar{border-color:#E6C25A!important;background:#fff3c4!important}
-#mulai{border:0;border-radius:14px;padding:15px 30px;font-size:19px;font-weight:bold;background:#fff;color:#386641;cursor:pointer}
+.tombol{border:0;border-radius:14px;padding:15px 30px;font-size:19px;font-weight:bold;background:#fff;color:#386641;cursor:pointer}
+.developer{margin:24px 0 10px;font-size:15px}
+.developer a{color:#FFE9A8;font-weight:bold}
 </style>
 </head>
 <body>
+<div class="logo"><img src="IMG-20261223-WA0004.jpg" alt="Logo Bovika"><div class="nama">BOVIKA</div></div>
 <h1>👀 CARI PERBEDAAN</h1>
-<p>Temukan 4 yang beda, tap di Gambar 2 ya!</p>
-<p id="info">Ketemu: 0/4 | Waktu: 60</p>
+<p id="tema">10 Level, siap?</p>
+<p id="info">Level: 1/10 | Skor: 0 | Ketemu: 0 | Waktu: 60</p>
 <div class="kotak"><h2>GAMBAR 1</h2><div class="grid" id="g1"></div></div>
 <div class="kotak"><h2>GAMBAR 2</h2><div class="grid" id="g2"></div></div>
-<button id="mulai" onclick="mulai()">▶ MULAI</button>
+<button class="tombol" id="mulai" onclick="mulai()">▶ MULAI LEVEL 1</button>
+<div class="developer">Developer: <a href="mailto:bovikatoken@gmail.com">bovikatoken@gmail.com</a></div>
 <script>
-const gambar1=["🌳","☀️","🐦","🌸","🏠","🚪","🐶","🌻","☁️","🍎","🚗","⭐"];
-const gambar2=["🌳","🌙","🐦","🌸","🏠","🚪","🐱","🌻","☁️","🍐","🚗","❤️"];
-const beda=[1,6,9,11];
-let ketemu=0,waktu=60,timer,main=false,sudah=[];
-function tampil(){
-document.getElementById("g1").innerHTML=gambar1.map(e=>`<div class="sel">${e}</div>`).join("");
+const levelData=[
+{nama:"🌳 Taman",a:["🌳","☀️","🐦","🌸","🏠","🚪","🐶","🌻","☁️","🍎","🚗","⭐"],b:["🌲","🌙","🦉","🌷","🏡","🪟","🐱","🌼","🌧️","🍐","🚕","❤️"]},
+{nama:"🌊 Laut",a:["🐠","🐙","🦀","🐢","🌊","🐚","⭐","🐬","🦈","⛵","🏝️","🐳"],b:["🐟","🦑","🦞","🦎","💧","🪸","🌙","🐋","🐊","🚤","🌋","🦭"]},
+{nama:"🍎 Buah",a:["🍎","🍌","🍇","🍓","🍊","🍉","🍍","🥭","🍑","🍒","🥝","🍋"],b:["🍏","🍐","🫐","🍅","🍈","🥥","🥑","🍆","🥕","🌶️","🥦","🧄"]},
+{nama:"🐶 Hewan",a:["🐶","🐱","🐰","🦊","🐼","🐸","🦁","🐷","🐵","🦉","🐴","🦋"],b:["🐺","🐯","🐭","🐻","🐨","🐢","🐮","🐸","🦍","🦅","🦄","🐝"]},
+{nama:"🚗 Kendaraan",a:["🚗","🚌","🚲","✈️","🚢","🚂","🏍️","🚁","🚀","⛵","🚕","🛻"],b:["🚙","🚎","🛵","🛩️","⛴️","🚊","🚲","🛸","🛰️","🚤","🚓","🚚"]},
+{nama:"🚀 Luar Angkasa",a:["🚀","🌍","🌙","⭐","☀️","🪐","👨‍🚀","🛸","☄️","🌌","🔭","🛰️"],b:["🛸","🌕","🌞","✨","🌟","🌎","👽","🚀","💫","🌠","📡","🔭"]},
+{nama:"🍔 Makanan",a:["🍔","🍕","🍟","🌭","🍦","🍩","🍰","🍿","🥤","🍜","🍣","🧀"],b:["🥪","🌮","🥨","🍗","🍧","🍪","🧁","🍫","🧃","🍲","🍤","🥚"]},
+{nama:"🎒 Sekolah",a:["🎒","📚","✏️","📏","🎨","⚽","🎸","📱","💻","🕐","🔔","✂️"],b:["👜","📖","🖊️","📐","🖍️","🏀","🎹","☎️","🖥️","⏰","🎺","📌"]},
+{nama:"🌦️ Cuaca",a:["☀️","🌧️","⛈️","🌈","❄️","☁️","🌙","⭐","🔥","💧","🌊","🍃"],b:["🌞","🌦️","🌩️","🌤️","⛄","🌫️","🌕","✨","💥","🧊","🌀","🍂"]},
+{nama:"🎉 Pesta",a:["🎉","🎈","🎁","🎂","🎵","🪩","🎤","👑","💎","🏆","🎪","🎭"],b:["🎊","🎏","🧧","🧁","🎶","🔮","🎧","🎩","💍","🥇","🎡","🎬"]}
+];
+let level=1,skor=0,ketemu=0,waktu=60,timer,main=false,sudah=[],beda=[],gambar2=[];
+function jumlahBeda(){return Math.min(3+Math.floor((level-1)/2),7);}
+function waktuLevel(){return 65-(level*3);}
+function info(){document.getElementById("info").textContent="Level: "+level+"/10 | Skor: "+skor+" | Ketemu: "+ketemu+"/"+jumlahBeda()+" | Waktu: "+waktu;}
+function buatLevel(){
+const d=levelData[level-1];
+document.getElementById("tema").textContent="Level "+level+": "+d.nama+" | Cari "+jumlahBeda()+" perbedaan di Gambar 2!";
+gambar2=[...d.a];beda=[];sudah=[];ketemu=0;waktu=waktuLevel();
+while(beda.length<jumlahBeda()){const i=Math.floor(Math.random()*12);if(!beda.includes(i)){beda.push(i);gambar2[i]=d.b[i];}}
+document.getElementById("g1").innerHTML=d.a.map(e=>`<div class="sel">${e}</div>`).join("");
 document.getElementById("g2").innerHTML=gambar2.map((e,i)=>`<button class="sel" onclick="tap(${i},this)">${e}</button>`).join("");
-}
-function info(){document.getElementById("info").textContent="Ketemu: "+ketemu+"/4 | Waktu: "+waktu;}
-function tap(i,el){
-if(!main||sudah.includes(i))return;
-if(beda.includes(i)){sudah.push(i);ketemu++;el.classList.add("benar");if(ketemu===4)selesai("🎉 HEBAT! Semua ketemu!");}
-else{waktu=Math.max(0,waktu-5);el.textContent="❌";setTimeout(()=>el.textContent=gambar2[i],600);}
 info();
 }
-function selesai(pesan){
-main=false;clearInterval(timer);
-document.getElementById("info").textContent=pesan+" Sisa waktu: "+waktu;
-const m=document.getElementById("mulai");m.textContent="▶ MAIN LAGI";m.style.display="inline-block";
+function tap(i,el){
+if(!main||sudah.includes(i))return;
+if(beda.includes(i)){sudah.push(i);ketemu++;skor+=100;el.classList.add("benar");if(ketemu===jumlahBeda())menang();}
+else{waktu=Math.max(0,waktu-3);el.textContent="❌";setTimeout(()=>el.textContent=gambar2[i],600);}
+info();
 }
+function tombol(teks,fungsi){const m=document.getElementById("mulai");m.textContent=teks;m.style.display="inline-block";m.onclick=fungsi;}
+function menang(){
+main=false;clearInterval(timer);skor+=waktu*10;info();
+if(level===10){document.getElementById("tema").textContent="🏆 TAMAT! Kamu juara Bovika! Skor akhir: "+skor;level=1;skor=0;tombol("▶ MAIN LAGI DARI LEVEL 1",mulai);}
+else{document.getElementById("tema").textContent="🎉 Level "+level+" selesai! Skor: "+skor;level++;tombol("▶ LANJUT LEVEL "+level,mulai);}
+}
+function kalah(){main=false;clearInterval(timer);document.getElementById("tema").textContent="⏰ Waktu habis di Level "+level+"! Coba lagi ya.";tombol("▶ ULANG LEVEL "+level,mulai);}
 function mulai(){
-ketemu=0;waktu=60;sudah=[];main=true;
 document.getElementById("mulai").style.display="none";
-tampil();info();clearInterval(timer);
-timer=setInterval(()=>{waktu--;info();if(waktu<=0)selesai("⏰ Waktu habis!");},1000);
+buatLevel();main=true;clearInterval(timer);
+timer=setInterval(()=>{waktu--;info();if(waktu<=0)kalah();},1000);
 }
-tampil();
+buatLevel();
 </script>
 </body>
 </html>
